@@ -9,31 +9,54 @@ Hoje monitora:
 | --- | --- |
 | PMSC - Soldado (CFP) - Concurso 002/CCP/2026 | https://www.institutoaocp.org.br/concursos/proseleta-3 |
 
+## Onde roda
+
+No **seu computador Windows**, pelo Agendador de Tarefas: a cada 1 hora e logo depois que
+você entra no Windows. Se o PC estava desligado, a verificação roda sozinha quando ele
+voltar; não é preciso fazer nada.
+
+> Por que não na nuvem? O site do Instituto AOCP recusa (HTTP 403) acessos vindos de
+> servidores na nuvem, como os do GitHub Actions. Do computador de casa ele abre normalmente.
+
+## Instalação (uma vez só)
+
+1. Instale o **Node.js LTS** em https://nodejs.org (versão 22.9 ou mais nova).
+2. Baixe o projeto: no GitHub, **Code → Download ZIP**, e extraia numa pasta fixa,
+   por exemplo `C:\Concursos\acompanhamento_concursos`. (Ou use `git clone`.)
+3. Abra essa pasta no Explorador, clique na barra de endereço, digite `powershell` e Enter.
+4. Rode `npm ci` para instalar as dependências.
+5. Copie `.env.example` para `.env` e preencha (abra com o Bloco de Notas):
+   ```
+   TELEGRAM_BOT_TOKEN=token que o @BotFather mandou
+   TELEGRAM_CHAT_ID=seu número do @userinfobot
+   ```
+6. Teste:
+   - `npm run list` mostra as publicações do concurso;
+   - `npm run test-telegram` manda uma mensagem de teste para o bot.
+7. Ative o agendamento: `npm run agendar`.
+
+Na primeira verificação o bot manda "👀 Monitoramento iniciado" e a publicação mais
+recente. Depois, só as novidades.
+
+## Dia a dia
+
+- Histórico das verificações: `logs\verificar.log`.
+- Verificar agora, na mão: `npm run check`.
+- Parar o monitoramento: `npm run desagendar`.
+- A tarefa aparece no **Agendador de Tarefas** do Windows como "Acompanhamento de Concursos".
+- Não mova a pasta depois de agendar. Se mover, rode `npm run agendar` de novo.
+
 ## Como funciona
 
-1. O GitHub Actions roda `npm run check` a cada 30 minutos (`.github/workflows/verificar.yml`).
-2. Para cada concurso ativo, o provedor da banca busca a lista de publicações.
-   No Instituto AOCP a página é montada a partir da API `/api/concursos/<nome>/<número>`,
-   então lemos direto dela (mais estável que raspar o HTML).
-3. As publicações ainda não vistas são enviadas ao Telegram, da mais antiga para a mais nova.
-4. As já enviadas ficam registradas em `data/state.json`, que o workflow salva no repositório.
-   Se o Telegram falhar, a publicação não é marcada e é reenviada na próxima execução.
+1. Para cada concurso ativo em `concursos.json`, o provedor da banca busca a lista de publicações.
+   No Instituto AOCP a aba "Publicações" é carregada da API `/api/concursos/<nome>/<número>`;
+   o monitor lê essa mesma fonte que a página usa.
+2. As publicações ainda não vistas são enviadas ao Telegram, da mais antiga para a mais nova.
+3. As já enviadas ficam em `data/state.json` (só no seu computador). Se o Telegram falhar,
+   a publicação é reenviada na próxima verificação.
 
-Na primeira verificação de um concurso, o bot manda uma mensagem "Monitoramento iniciado"
-e só a publicação mais recente, para não inundar o chat com o histórico.
-
-## Configuração do Telegram
-
-Segue a skill `telegram-bot` do projeto Finanças Cardoso (`src/telegram.ts` é o template dela).
-
-1. No Telegram, fale com **@BotFather** → `/newbot` e copie o **token**.
-2. Abra o seu bot e envie **/start**.
-3. Descubra o seu **chat ID** (um número) mandando uma mensagem ao **@userinfobot**.
-4. No GitHub: **Settings → Secrets and variables → Actions → New repository secret**:
-   - `TELEGRAM_BOT_TOKEN`
-   - `TELEGRAM_CHAT_ID`
-5. Em **Actions → Verificar publicações → Run workflow**, escolha `test-telegram` para
-   conferir, e depois `check` para a primeira verificação.
+O envio ao Telegram segue a skill `telegram-bot` do projeto Finanças Cardoso
+(`src/telegram.ts` é o template dela).
 
 ## Adicionar outro concurso
 
@@ -46,13 +69,9 @@ Inclua um item em `concursos.json`:
 Para outra banca, crie `src/providers/<banca>.ts` com uma função que devolve a lista de
 publicações e registre em `src/providers/index.ts`.
 
-## Rodar localmente
+## Desenvolvimento
 
 ```bash
-npm install
-cp .env.example .env   # preencha token e chat ID
-npx tsx --env-file=.env src/index.ts list           # mostra as publicações
-npx tsx --env-file=.env src/index.ts test-telegram  # mensagem de teste
-npx tsx --env-file=.env src/index.ts check          # verifica e envia
+npm run typecheck
 npm test
 ```
