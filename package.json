@@ -5,14 +5,16 @@
   "description": "Monitora as publicações de concursos públicos e envia as novidades para um bot do Telegram.",
   "type": "module",
   "engines": {
-    "node": ">=20"
+    "node": ">=22.9"
   },
   "scripts": {
-    "check": "tsx src/index.ts check",
-    "list": "tsx src/index.ts list",
-    "test-telegram": "tsx src/index.ts test-telegram",
+    "check": "tsx --env-file-if-exists=.env src/index.ts check",
+    "list": "tsx --env-file-if-exists=.env src/index.ts list",
+    "test-telegram": "tsx --env-file-if-exists=.env src/index.ts test-telegram",
     "typecheck": "tsc --noEmit",
-    "test": "tsx --test test/*.test.ts"
+    "test": "tsx --test test/*.test.ts",
+    "agendar": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/instalar-agendamento-windows.ps1",
+    "desagendar": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/remover-agendamento-windows.ps1"
   },
   "devDependencies": {
     "@types/node": "^22.20.8",

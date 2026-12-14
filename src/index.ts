@@ -14,6 +14,7 @@ async function check() {
     console.error(telegramHint());
     process.exit(1);
   }
+  console.log(`--- ${new Date().toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' })}`);
   await logChatIdHelp();
   const estado = carregarEstado();
   let falhas = 0;
