@@ -19,9 +19,9 @@ export interface Resultado {
 
 export function formatarPublicacao(c: Concurso, p: Publicacao): string {
   return [
-    `🆕 <b>Nova publicação — ${esc(c.nome)}</b>`,
+    `🆕 <b>Novidade — ${esc(c.nome)}</b>`,
     '',
-    `📄 <a href="${esc(p.url).replace(/"/g, '&quot;')}">${esc(p.titulo)}</a>`,
+    `<a href="${esc(p.url).replace(/"/g, '&quot;')}">${esc(p.titulo)}</a>`,
     '',
     `🔗 <a href="${esc(c.url).replace(/"/g, '&quot;')}">Página do concurso</a>`,
   ].join('\n');

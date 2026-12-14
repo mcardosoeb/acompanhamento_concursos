@@ -7,7 +7,7 @@ Hoje monitora:
 
 | Concurso | Página |
 | --- | --- |
-| PMSC - Soldado (CFP) - Concurso 002/CCP/2026 | https://www.institutoaocp.org.br/concursos/proseleta-3 |
+| PMSC - Soldado (CFP) - Concurso 002/CCP/2026 | https://jcconcursos.com.br/concurso/concurso-pm-sc-80734 |
 
 ## Onde roda
 
@@ -15,8 +15,12 @@ No **seu computador Windows**, pelo Agendador de Tarefas: a cada 1 hora e logo d
 você entra no Windows. Se o PC estava desligado, a verificação roda sozinha quando ele
 voltar; não é preciso fazer nada.
 
-> Por que não na nuvem? O site do Instituto AOCP recusa (HTTP 403) acessos vindos de
-> servidores na nuvem, como os do GitHub Actions. Do computador de casa ele abre normalmente.
+> **Fonte das informações:** o site da banca (Instituto AOCP) recusa qualquer acesso
+> automático (HTTP 403), então o monitor lê a página do concurso no **JC Concursos**, que é
+> HTML comum e permite leitura automática (robots.txt). Ela traz os editais e retificações,
+> as notícias do concurso e a agenda (inscrição, prova, gabarito). Publicações menores da
+> banca (ex.: editais de liminar, deferimentos) podem não aparecer lá; confira o site da
+> banca de vez em quando.
 
 ## Instalação (uma vez só)
 
@@ -31,11 +35,11 @@ voltar; não é preciso fazer nada.
    TELEGRAM_CHAT_ID=seu número do @userinfobot
    ```
 6. Teste:
-   - `npm run list` mostra as publicações do concurso;
+   - `npm run list` mostra os editais, notícias e agenda do concurso;
    - `npm run test-telegram` manda uma mensagem de teste para o bot.
 7. Ative o agendamento: `npm run agendar`.
 
-Na primeira verificação o bot manda "👀 Monitoramento iniciado" e a publicação mais
+Na primeira verificação o bot manda "👀 Monitoramento iniciado" e a novidade mais
 recente. Depois, só as novidades.
 
 ## Dia a dia
@@ -48,9 +52,9 @@ recente. Depois, só as novidades.
 
 ## Como funciona
 
-1. Para cada concurso ativo em `concursos.json`, o provedor da banca busca a lista de publicações.
-   No Instituto AOCP a aba "Publicações" é carregada da API `/api/concursos/<nome>/<número>`;
-   o monitor lê essa mesma fonte que a página usa.
+1. Para cada concurso ativo em `concursos.json`, o provedor da fonte busca a lista de
+   publicações (no JC Concursos: "Edital e Anexos", "Notícias do concurso" e "Agenda";
+   uma data da agenda nova ou alterada também gera aviso).
 2. As publicações ainda não vistas são enviadas ao Telegram, da mais antiga para a mais nova.
 3. As já enviadas ficam em `data/state.json` (só no seu computador). Se o Telegram falhar,
    a publicação é reenviada na próxima verificação.
@@ -63,10 +67,10 @@ O envio ao Telegram segue a skill `telegram-bot` do projeto Finanças Cardoso
 Inclua um item em `concursos.json`:
 
 ```json
-{ "id": "identificador-unico", "nome": "Nome que aparece no Telegram", "tipo": "aocp", "url": "https://www.institutoaocp.org.br/concursos/<nome>-<numero>" }
+{ "id": "identificador-unico", "nome": "Nome que aparece no Telegram", "tipo": "jcconcursos", "url": "https://jcconcursos.com.br/concurso/<pagina-do-concurso>" }
 ```
 
-Para outra banca, crie `src/providers/<banca>.ts` com uma função que devolve a lista de
+Ache a página do concurso pesquisando no jcconcursos.com.br. Para outra fonte, crie `src/providers/<banca>.ts` com uma função que devolve a lista de
 publicações e registre em `src/providers/index.ts`.
 
 ## Desenvolvimento

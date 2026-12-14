@@ -1,9 +1,16 @@
 [
   {
-    "id": "pmsc-cfp-2026",
+    "id": "pmsc-cfp-2026-jc",
     "nome": "PMSC - Soldado (CFP) - Concurso 002/CCP/2026",
+    "tipo": "jcconcursos",
+    "url": "https://jcconcursos.com.br/concurso/concurso-pm-sc-80734",
+    "ativo": true
+  },
+  {
+    "id": "pmsc-cfp-2026",
+    "nome": "PMSC - Soldado (CFP) - Concurso 002/CCP/2026 (site da banca)",
     "tipo": "aocp",
     "url": "https://www.institutoaocp.org.br/concursos/proseleta-3",
-    "ativo": true
+    "ativo": false
   }
 ]

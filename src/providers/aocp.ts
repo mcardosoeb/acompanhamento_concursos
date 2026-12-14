@@ -29,7 +29,7 @@ export function parseAocp(json: unknown): Publicacao[] {
     .map((p) => {
       const titulo = String(p.nome).replace(/\s+/g, ' ').trim();
       const data = titulo.match(/^(\d{2}\/\d{2}\/\d{4})/)?.[1];
-      return { chave: String(p.url).trim(), titulo, url: String(p.url).trim(), data };
+      return { chave: String(p.url).trim(), titulo: `📄 ${titulo}`, url: String(p.url).trim(), data };
     });
 }
 

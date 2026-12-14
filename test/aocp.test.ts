@@ -15,7 +15,7 @@ test('lê as publicações da resposta da API', () => {
   const pubs = parseAocp(fixture);
   assert.equal(pubs.length, 3);
   assert.equal(pubs[0].data, '11/12/2026');
-  assert.match(pubs[0].titulo, /^11\/12\/2026 - Edital De Cumprimento De Liminar/);
+  assert.match(pubs[0].titulo, /^📄 11\/12\/2026 - Edital De Cumprimento De Liminar/);
   assert.equal(pubs[0].chave, pubs[0].url);
   assert.match(pubs[0].url, /\.pdf$/);
 });
